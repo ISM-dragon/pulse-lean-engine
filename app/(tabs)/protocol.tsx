@@ -1,0 +1,20 @@
+import { useState } from "react";
+import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
+import { ScreenContainer } from "@/components/screen-container";
+
+const sections = [
+  { id: "principle", title: "المبدأ الأساسي", body: "الجودة نفسها مع إنفاق أقل: تجنّب القراءة المكررة، اختصر الصياغة غير اللازمة، واحذف التكرار دون التضحية بقابلية القراءة أو الاختبارات." },
+  { id: "code", title: "قواعد ضغط الشيفرة", body: "أبقِ تعليقات السبب فقط، ضمّن المتغيرات أحادية الاستخدام، استخدم optional chaining و nullish coalescing بوعي، واستخرج التكرار الحقيقي إلى دالة أو قالب." },
+  { id: "reading", title: "قراءة الملفات بذكاء", body: "لا تعد إلى ملف موجود في السياق، واستخدم البحث أو قراءة الجزء المطلوب بدل فتح ملف كبير كاملًا. ركّز على ما يغيّر القرار الحالي." },
+  { id: "output", title: "ضغط المخرجات", body: "استخدم البنية بدل الحشو: نتيجة، حالة، وخطوة تالية. تجنّب التمهيد وإعادة سرد ما حدث عندما تكفي المعلومة المباشرة." },
+  { id: "measure", title: "القياس وضمان الجودة", body: "راقب نسبة القراءة إلى المخرجات، وحجم التوفير، ومتوسط طول التعليمات. لا تعتمد أي ضغط إن تغيّر السلوك أو تعطلت الاختبارات أو انخفضت قابلية الفهم." },
+];
+
+export default function ProtocolScreen() {
+  const [open, setOpen] = useState<string | null>("principle");
+  return <ScreenContainer className="bg-background"><FlatList data={sections} keyExtractor={item => item.id} contentContainerStyle={styles.list} ListHeaderComponent={<View style={styles.header}><Text style={styles.kicker}>PULSE PLAYBOOK</Text><Text style={styles.title}>دليل البروتوكول</Text><Text style={styles.subtitle}>مرجع عملي مبني على وثيقة Token Efficiency & Code Compaction.</Text><View style={styles.quote}><Text style={styles.quoteText}>«لا تُضحِّ بالجودة مقابل الاختصار؛ المطلوب هو المخرجات نفسها بتكلفة أقل.»</Text></View></View>} renderItem={({ item, index }) => <Pressable onPress={() => setOpen(open === item.id ? null : item.id)} style={({ pressed }) => [styles.section, pressed && styles.pressed]}><View style={styles.row}><Text style={styles.plus}>{open === item.id ? "−" : "+"}</Text><View style={styles.sectionTitleWrap}><Text style={styles.index}>0{index + 1}</Text><Text style={styles.sectionTitle}>{item.title}</Text></View></View>{open === item.id && <Text style={styles.body}>{item.body}</Text>}</Pressable>} ListFooterComponent={<View style={styles.commandments}><Text style={styles.commandmentTitle}>الوصايا العشر باختصار</Text><Text style={styles.commandmentText}>لا تقرأ ما تعرفه، لا تطِل ما يمكن اختصاره، لا تكرّر نفسك، لا تحمّل كل شيء في البداية، ولا تمسّ الجودة.</Text></View>} /></ScreenContainer>;
+}
+
+const styles = StyleSheet.create({
+  list: { padding: 20, paddingBottom: 34, gap: 10 }, header: { marginBottom: 10 }, kicker: { color: "#4A7DFF", fontSize: 12, letterSpacing: 1.1, fontWeight: "800", textAlign: "right" }, title: { color: "#111B2E", fontSize: 30, lineHeight: 40, fontWeight: "800", textAlign: "right" }, subtitle: { color: "#64748B", fontSize: 14, lineHeight: 21, textAlign: "right" }, quote: { backgroundColor: "#111B2E", borderRadius: 16, padding: 16, marginTop: 16 }, quoteText: { color: "#E8FDF6", fontSize: 14, lineHeight: 22, textAlign: "right", fontWeight: "700" }, section: { backgroundColor: "#FFFFFF", borderColor: "#E5EAF1", borderWidth: 1, borderRadius: 16, padding: 16 }, row: { flexDirection: "row-reverse", justifyContent: "space-between", alignItems: "center" }, plus: { color: "#20C997", fontWeight: "700", fontSize: 25, width: 28, textAlign: "left" }, sectionTitleWrap: { flexDirection: "row-reverse", alignItems: "center", gap: 10, flex: 1 }, index: { color: "#94A3B8", fontSize: 12, fontWeight: "800" }, sectionTitle: { color: "#111B2E", fontSize: 16, fontWeight: "800", textAlign: "right" }, body: { color: "#526174", fontSize: 14, lineHeight: 23, marginTop: 12, textAlign: "right" }, commandments: { marginTop: 12, padding: 17, backgroundColor: "#E9F0FF", borderRadius: 16 }, commandmentTitle: { color: "#315CBA", fontSize: 14, fontWeight: "800", textAlign: "right" }, commandmentText: { color: "#344762", fontSize: 13, lineHeight: 21, textAlign: "right", marginTop: 5 }, pressed: { opacity: 0.8 },
+});

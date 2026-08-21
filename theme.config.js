@@ -1,14 +1,14 @@
 /** @type {const} */
 const themeColors = {
-  primary: { light: '#0a7ea4', dark: '#0a7ea4' },
-  background: { light: '#ffffff', dark: '#151718' },
-  surface: { light: '#f5f5f5', dark: '#1e2022' },
-  foreground: { light: '#11181C', dark: '#ECEDEE' },
-  muted: { light: '#687076', dark: '#9BA1A6' },
-  border: { light: '#E5E7EB', dark: '#334155' },
-  success: { light: '#22C55E', dark: '#4ADE80' },
-  warning: { light: '#F59E0B', dark: '#FBBF24' },
-  error: { light: '#EF4444', dark: '#F87171' },
+  primary: { light: '#20C997', dark: '#20C997' },
+  background: { light: '#F5F8FC', dark: '#111B2E' },
+  surface: { light: '#FFFFFF', dark: '#17253D' },
+  foreground: { light: '#111B2E', dark: '#F5F8FC' },
+  muted: { light: '#64748B', dark: '#B8C6DA' },
+  border: { light: '#E5EAF1', dark: '#2B3A55' },
+  success: { light: '#20C997', dark: '#20C997' },
+  warning: { light: '#F59E0B', dark: '#F5B942' },
+  error: { light: '#D85B45', dark: '#E97964' },
 };
 
 module.exports = { themeColors };

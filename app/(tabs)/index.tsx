@@ -1,48 +1,17 @@
-import { ScrollView, Text, View, TouchableOpacity } from "react-native";
-
+import { useCallback, useState } from "react";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useFocusEffect } from "@react-navigation/native";
+import { router } from "expo-router";
 import { ScreenContainer } from "@/components/screen-container";
+import { loadHistory } from "@/lib/scan-storage";
+import { scoreLabel, type ScanResult } from "@/lib/scanner";
 
-/**
- * Home Screen - NativeWind Example
- *
- * This template uses NativeWind (Tailwind CSS for React Native).
- * You can use familiar Tailwind classes directly in className props.
- *
- * Key patterns:
- * - Use `className` instead of `style` for most styling
- * - Theme colors: use tokens directly (bg-background, text-foreground, bg-primary, etc.); no dark: prefix needed
- * - Responsive: standard Tailwind breakpoints work on web
- * - Custom colors defined in tailwind.config.js
- */
 export default function HomeScreen() {
-  return (
-    <ScreenContainer className="p-6">
-      <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
-        <View className="flex-1 gap-8">
-          {/* Hero Section */}
-          <View className="items-center gap-2">
-            <Text className="text-4xl font-bold text-foreground">Welcome</Text>
-            <Text className="text-base text-muted text-center">
-              Edit app/(tabs)/index.tsx to get started
-            </Text>
-          </View>
-
-          {/* Example Card */}
-          <View className="w-full max-w-sm self-center bg-surface rounded-2xl p-6 shadow-sm border border-border">
-            <Text className="text-lg font-semibold text-foreground mb-2">NativeWind Ready</Text>
-            <Text className="text-sm text-muted leading-relaxed">
-              Use Tailwind CSS classes directly in your React Native components.
-            </Text>
-          </View>
-
-          {/* Example Button */}
-          <View className="items-center">
-            <TouchableOpacity className="bg-primary px-6 py-3 rounded-full active:opacity-80">
-              <Text className="text-background font-semibold">Get Started</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </ScrollView>
-    </ScreenContainer>
-  );
+  const [last, setLast] = useState<ScanResult | null>(null);
+  useFocusEffect(useCallback(() => { loadHistory().then(items => setLast(items[0] ?? null)); }, []));
+  return <ScreenContainer className="bg-background"><ScrollView contentContainerStyle={styles.content}><View style={styles.top}><Text style={styles.brand}>PULSE</Text><Text style={styles.tag}>LEAN ENGINE</Text></View><View style={styles.hero}><Text style={styles.kicker}>TOKEN EFFICIENCY</Text><Text style={styles.title}>شيفرة أخف.{"\n"}سياق أذكى.</Text><Text style={styles.description}>حوّل قواعد ضغط الشيفرة إلى قرارات يومية واضحة، محليًا على جهازك.</Text><Pressable onPress={() => router.push("/scan" as never)} style={({ pressed }) => [styles.primary, pressed && styles.pressed]}><Text style={styles.primaryText}>ابدأ فحص الشيفرة</Text><Text style={styles.arrow}>←</Text></Pressable></View><View style={styles.sectionHeader}><Text style={styles.sectionTitle}>آخر فحص</Text><Pressable onPress={() => router.push("/history" as never)}><Text style={styles.link}>عرض السجل</Text></Pressable></View>{last ? <View style={styles.lastCard}><View><Text style={styles.lastLabel}>{scoreLabel(last.score)}</Text><Text style={styles.lastDetail}>{last.language} · {last.lines} سطرًا · توفير إرشادي {last.estimatedSavings}%</Text></View><Text style={styles.lastScore}>{last.score}<Text style={styles.outOf}>/100</Text></Text></View> : <View style={styles.emptyCard}><Text style={styles.emptyTitle}>لا توجد نتيجة بعد</Text><Text style={styles.emptyText}>ألصق أول مقطع لك واكتشف فرص الاختصار دون التضحية بالجودة.</Text></View>}<Text style={styles.sectionTitle}>كيف يعمل Pulse</Text><View style={styles.steps}><View style={styles.step}><Text style={styles.stepNum}>01</Text><Text style={styles.stepTitle}>الصق</Text><Text style={styles.stepText}>ضع المقطع البرمجي في الفاحص.</Text></View><View style={styles.step}><Text style={styles.stepNum}>02</Text><Text style={styles.stepTitle}>راجع</Text><Text style={styles.stepText}>شاهد فرص الضغط ذات الأولوية.</Text></View><View style={styles.step}><Text style={styles.stepNum}>03</Text><Text style={styles.stepTitle}>حسّن</Text><Text style={styles.stepText}>طبّق التغيير واختبر السلوك.</Text></View></View><View style={styles.rule}><Text style={styles.ruleKicker}>CORE RULE</Text><Text style={styles.ruleText}>الجودة أولًا. أي اختصار يغيّر السلوك أو يصعب فهمه ليس كفاءة.</Text></View></ScrollView></ScreenContainer>;
 }
+
+const styles = StyleSheet.create({
+  content: { padding: 20, paddingBottom: 35, gap: 17 }, top: { flexDirection: "row-reverse", alignItems: "baseline", gap: 8 }, brand: { color: "#111B2E", fontSize: 23, letterSpacing: 2, fontWeight: "900" }, tag: { color: "#20C997", fontSize: 10, letterSpacing: 1.4, fontWeight: "800" }, hero: { backgroundColor: "#111B2E", padding: 22, borderRadius: 24, gap: 10 }, kicker: { color: "#20C997", fontSize: 11, letterSpacing: 1.3, fontWeight: "800", textAlign: "right" }, title: { color: "#FFFFFF", fontSize: 32, lineHeight: 41, fontWeight: "900", textAlign: "right" }, description: { color: "#B8C6DA", fontSize: 14, lineHeight: 21, textAlign: "right" }, primary: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: 6, backgroundColor: "#20C997", borderRadius: 15, paddingVertical: 15, paddingHorizontal: 16 }, primaryText: { color: "#062C24", fontSize: 15, fontWeight: "900" }, arrow: { color: "#062C24", fontSize: 21, fontWeight: "700" }, sectionHeader: { flexDirection: "row-reverse", justifyContent: "space-between", alignItems: "center", marginTop: 5 }, sectionTitle: { color: "#111B2E", fontSize: 17, fontWeight: "800", textAlign: "right" }, link: { color: "#315CBA", fontSize: 13, fontWeight: "800" }, lastCard: { flexDirection: "row-reverse", justifyContent: "space-between", alignItems: "center", backgroundColor: "#E9FBF5", borderRadius: 18, padding: 17 }, lastLabel: { color: "#087059", fontSize: 15, fontWeight: "800", textAlign: "right" }, lastDetail: { color: "#4E6A67", fontSize: 12, marginTop: 5, textAlign: "right" }, lastScore: { color: "#0A8C6C", fontSize: 34, fontWeight: "900" }, outOf: { fontSize: 12 }, emptyCard: { backgroundColor: "#F5F8FC", borderRadius: 17, padding: 17 }, emptyTitle: { color: "#111B2E", fontSize: 15, fontWeight: "800", textAlign: "right" }, emptyText: { color: "#64748B", fontSize: 13, lineHeight: 20, textAlign: "right", marginTop: 5 }, steps: { flexDirection: "row-reverse", gap: 8 }, step: { flex: 1, backgroundColor: "#FFFFFF", borderWidth: 1, borderColor: "#E5EAF1", borderRadius: 15, padding: 12, minHeight: 132 }, stepNum: { color: "#4A7DFF", fontSize: 12, fontWeight: "900", textAlign: "right" }, stepTitle: { color: "#111B2E", fontSize: 15, fontWeight: "800", textAlign: "right", marginTop: 8 }, stepText: { color: "#64748B", fontSize: 11, lineHeight: 17, textAlign: "right", marginTop: 4 }, rule: { backgroundColor: "#E9F0FF", borderRadius: 17, padding: 17 }, ruleKicker: { color: "#315CBA", fontSize: 11, letterSpacing: 1.1, fontWeight: "900", textAlign: "right" }, ruleText: { color: "#344762", fontSize: 14, lineHeight: 21, fontWeight: "700", marginTop: 5, textAlign: "right" }, pressed: { opacity: 0.8, transform: [{ scale: 0.985 }] },
+});

@@ -31,10 +31,13 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: "Home",
+          title: "Pulse",
           tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
         }}
       />
+      <Tabs.Screen name="scan" options={{ title: "الفحص", tabBarIcon: ({ color }) => <IconSymbol size={28} name="doc.text.magnifyingglass" color={color} /> }} />
+      <Tabs.Screen name="history" options={{ title: "السجل", tabBarIcon: ({ color }) => <IconSymbol size={28} name="clock.fill" color={color} /> }} />
+      <Tabs.Screen name="protocol" options={{ title: "الدليل", tabBarIcon: ({ color }) => <IconSymbol size={28} name="book.fill" color={color} /> }} />
     </Tabs>
   );
 }
